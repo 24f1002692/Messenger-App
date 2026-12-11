@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+
+# environment files (secrets)
+.env
+.env.*
+!.env.example
+
+# build output
+dist/
+build/
+
+# Vercel
+.vercel
+
+# logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# editor
+.vscode/
