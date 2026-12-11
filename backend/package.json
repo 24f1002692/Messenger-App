@@ -4,9 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test",
     "dev": "node --watch src/server.js",
-    "start": "node src/server.js"
+    "start": "node src/server.js",
+    "lint": "eslint ."
   },
   "keywords": [],
   "author": "",
@@ -18,5 +19,11 @@
     "express": "^5.3.0",
     "ws": "^8.23.2"
   },
-  "private": "true"
+  "private": "true",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "supertest": "^7.3.2"
+  }
 }
