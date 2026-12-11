@@ -15,7 +15,7 @@ test('GET /health returns ok', async () => {
 test('GET /api/hello returns a message', async () => {
     const res = await request(createApp()).get('/api/hello');
     assert.equal(res.status, 200);
-    assert.equal(res.body.message, 'Hello from backend');
+    assert.equal(res.body.message, 'Hello from backend of Messenger app');
 });
 
 test('POST /api/echo returns the body', async () => {
