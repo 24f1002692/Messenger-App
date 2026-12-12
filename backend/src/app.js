@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 
 import { config } from './config.js';
+import { query } from './db.js';
 
 export function createApp() {
     const app = express();
@@ -13,6 +14,17 @@ export function createApp() {
     // used by Render and CI to check the server is alive
     app.get('/health', (req, res) => {
         res.json({ ok: true, uptime: process.uptime() });
+    });
+
+    // checks the database connection (kept separate so /health stays DB-independent)
+    app.get('/health/db', async (req, res) => {
+        try {
+            await query('SELECT 1');
+            res.json({ ok: true });
+        } catch (err) {
+            console.error('DB health check failed:', err.message);
+            res.status(503).json({ ok: false, error: 'Database unavailable' });
+        }
     });
 
     // dummy API endpoints
