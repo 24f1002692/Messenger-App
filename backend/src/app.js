@@ -27,6 +27,25 @@ export function createApp() {
         }
     });
 
+    // TEMPORARY: DB write/read test. Remove after verifying.
+    app.post('/api/db-test', async (req, res) => {
+        try {
+            await query(`CREATE TABLE IF NOT EXISTS db_test (
+                id serial PRIMARY KEY,
+                note text,
+                created_at timestamptz DEFAULT now()
+            )`);
+            const r = await query(
+                'INSERT INTO db_test (note) VALUES ($1) RETURNING *',
+                [req.body?.note ?? 'hello']
+            );
+            res.status(201).json(r.rows[0]);
+        } catch (err) {
+            console.error('db-test failed:', err.message);
+            res.status(500).json({ error: 'DB write failed' });
+        }
+    });
+
     // dummy API endpoints
     app.get('/api/hello', (req, res) => {
         res.json({ message: 'Hello from backend of Messenger app' });
