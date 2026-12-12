@@ -5,7 +5,7 @@ import { config } from './config.js';
 import { closePool } from './db.js';
 
 const server = http.createServer(createApp());
-attachWebSocketServer(server);
+const wss = attachWebSocketServer(server);
 
 server.listen(config.port, '0.0.0.0', () => {
   console.log(`Backend listening on port ${config.port} (HTTP + WS at /ws)`);
