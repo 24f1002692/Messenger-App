@@ -14,7 +14,7 @@ export function attachWebSocketServer(server){
             const payload = JSON.stringify({
                 type: "message",
                 text: data.toString(),
-                at: Date.now
+                at: Date.now()
             });
 
             for (const client of wss.clients) {
