@@ -1,0 +1,35 @@
+generator client {
+    provider = "prisma-client"
+    output = "../src/generated/prisma"
+    moduleFormat = "esm"
+}
+
+datasource db {
+    provider = "postgresql"
+}
+
+model Session {
+    id          String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+    userId      String      @map("user_id") @db.Uuid
+    user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+    expiresAt   DateTime    @map("expires_at") @db.Timestamptz(3)
+    createdAt   DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+
+    @@index([userId])
+    @@map("sessions")
+}
+
+model User {
+    id                  String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+    username            String      @unique
+    email               String      @unique
+    phone               String      @unique
+    passwordHash        String      @map("password_hash")
+    emailVerifiedAt     DateTime?   @map("email_verified_at") @db.Timestamptz(3)
+    phoneVerifiedAt     DateTime?   @map("phone_verified_at") @db.Timestamptz(3)
+    createdAt           DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+    updatedAt           DateTime    @updatedAt @map("updated_at") @db.Timestamptz(3)
+    sessions            Session[]
+    
+    @@map("users")
+}
